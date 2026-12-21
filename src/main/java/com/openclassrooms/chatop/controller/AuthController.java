@@ -8,6 +8,7 @@ import com.openclassrooms.chatop.model.DBUser;
 import com.openclassrooms.chatop.security.JwtUserIdExtractor;
 import com.openclassrooms.chatop.service.DBUserService;
 import com.openclassrooms.chatop.service.JwtService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -40,7 +41,7 @@ public class AuthController {
         return ResponseEntity.ok(UserResponse.from(user));
     }
 
-    @PostMapping("/login")
+    @PostMapping("/login") @SecurityRequirements
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(loginRequest.email(), loginRequest.password())
@@ -50,7 +51,7 @@ public class AuthController {
         return ResponseEntity.ok(new AuthResponse(token));
     }
 
-    @PostMapping("/register")
+    @PostMapping("/register") @SecurityRequirements
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest registerRequest) {
         DBUser dbUser = dbUserService.create(registerRequest);
 
