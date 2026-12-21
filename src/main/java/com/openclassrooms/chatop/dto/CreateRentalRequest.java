@@ -11,4 +11,5 @@ public record CreateRentalRequest(
         @NotNull @Positive BigDecimal surface,
         @NotNull @Positive BigDecimal price,
         @NotBlank String description
-) {}
+) {
+}

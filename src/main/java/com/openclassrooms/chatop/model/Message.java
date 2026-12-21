@@ -13,10 +13,10 @@ import java.time.Instant;
 @Setter
 @NoArgsConstructor
 public class Message {
-    public Message(Integer rentalId, Integer userId, String message) {
+    public Message(Integer rentalId, Integer userId, String messageText) {
         this.rentalId = rentalId;
         this.userId = userId;
-        this.message = message;
+        this.messageText = messageText;
     }
 
     @Id
@@ -26,7 +26,8 @@ public class Message {
     private Integer rentalId;
     @Column(name = "user_id")
     private Integer userId;
-    private String message;
+    @Column(name = "message")
+    private String messageText;
     @Column(name = "created_at", insertable = false, updatable = false)
     private Instant createdAt;
     @Column(name = "updated_at", insertable = false, updatable = false)

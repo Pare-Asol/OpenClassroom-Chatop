@@ -49,10 +49,10 @@ public class RentalController {
 
     @PutMapping("/{id}")
     public ResponseEntity<MessageResponse> modify(@PathVariable Integer id,
-                                       @RequestParam("name") String name,
-                                       @RequestParam("surface") BigDecimal surface,
-                                       @RequestParam("price") BigDecimal price,
-                                       @RequestParam("description") String description) {
+                                                  @RequestParam("name") String name,
+                                                  @RequestParam("surface") BigDecimal surface,
+                                                  @RequestParam("price") BigDecimal price,
+                                                  @RequestParam("description") String description) {
         UpdateRentalRequest updateRentalRequest = new UpdateRentalRequest(name, surface, price, description);
         rentalService.modify(updateRentalRequest, id);
         return ResponseEntity.ok(new MessageResponse("Rental updated !"));

@@ -1,5 +1,6 @@
 package com.openclassrooms.chatop.security;
 
+import org.jspecify.annotations.NullMarked;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -11,7 +12,7 @@ public record AuthUserPrincipal(
         String password,
         Collection<? extends GrantedAuthority> authorities
 ) implements UserDetails {
-    @Override public String getUsername() { return email; }
+    @Override public @NullMarked String getUsername() { return email; }
     @Override public String getPassword() { return password; }
-    @Override public Collection<? extends GrantedAuthority> getAuthorities() { return authorities; }
+    @Override public @NullMarked Collection<? extends GrantedAuthority> getAuthorities() { return authorities; }
 }

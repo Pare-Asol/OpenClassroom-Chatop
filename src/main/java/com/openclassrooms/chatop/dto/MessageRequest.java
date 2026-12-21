@@ -9,4 +9,5 @@ public record MessageRequest(
         @NotBlank String message,
         @NotNull @Positive @JsonProperty("rental_id") Integer rentalId,
         @NotNull @Positive @JsonProperty("user_id") Integer userId
-) {}
+) {
+}

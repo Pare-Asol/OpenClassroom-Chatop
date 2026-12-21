@@ -1,3 +1,4 @@
 package com.openclassrooms.chatop.dto;
 
-public record RentalListResponse(Iterable<RentalResponse> rentals) {}
+public record RentalListResponse(Iterable<RentalResponse> rentals) {
+}

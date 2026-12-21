@@ -1,3 +1,4 @@
 package com.openclassrooms.chatop.dto;
 
-public record MessageResponse(String message) {}
+public record MessageResponse(String message) {
+}
