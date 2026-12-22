@@ -4,7 +4,6 @@ import com.openclassrooms.chatop.dto.AuthResponse;
 import com.openclassrooms.chatop.dto.LoginRequest;
 import com.openclassrooms.chatop.dto.RegisterRequest;
 import com.openclassrooms.chatop.dto.UserResponse;
-import com.openclassrooms.chatop.model.DBUser;
 import com.openclassrooms.chatop.security.JwtUserIdExtractor;
 import com.openclassrooms.chatop.service.DBUserService;
 import com.openclassrooms.chatop.service.JwtService;
@@ -56,8 +55,8 @@ public class AuthController {
     @ApiResponse(responseCode = "401", description = "JWT absent ou invalide", content = @Content)
     @GetMapping("/me")
     public ResponseEntity<UserResponse> getUserInfo(@Parameter(hidden = true) @AuthenticationPrincipal Jwt jwt) {
-        DBUser user = dbUserService.getUser(jwtUserIdExtractor.extractUserId(jwt));
-        return ResponseEntity.ok(UserResponse.from(user));
+        UserResponse user = dbUserService.getUser(jwtUserIdExtractor.extractUserId(jwt));
+        return ResponseEntity.ok(user);
     }
 
     @Operation(
@@ -100,9 +99,7 @@ public class AuthController {
     @PostMapping("/register")
     @SecurityRequirements
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest registerRequest) {
-        DBUser dbUser = dbUserService.create(registerRequest);
-
-        String token = jwtService.generateToken(dbUser);
+        String token = jwtService.generateToken(dbUserService.create(registerRequest));
         return ResponseEntity.ok(new AuthResponse(token));
     }
 }

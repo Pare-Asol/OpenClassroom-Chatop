@@ -1,7 +1,6 @@
 package com.openclassrooms.chatop.controller;
 
 import com.openclassrooms.chatop.dto.UserResponse;
-import com.openclassrooms.chatop.model.DBUser;
 import com.openclassrooms.chatop.service.DBUserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -39,8 +38,8 @@ public class UserController {
     @ApiResponse(responseCode = "401", description = "JWT absent ou invalide", content = @Content)
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUser(@Parameter(description = "Identifiant de l'utilisateur", example = "1") @PathVariable Integer id) {
-        DBUser user = dbUserService.getUser(id);
-        return ResponseEntity.ok(UserResponse.from(user));
+        UserResponse user = dbUserService.getUser(id);
+        return ResponseEntity.ok(user);
     }
 
 }

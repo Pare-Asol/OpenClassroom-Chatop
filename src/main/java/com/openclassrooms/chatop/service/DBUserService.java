@@ -1,6 +1,7 @@
 package com.openclassrooms.chatop.service;
 
 import com.openclassrooms.chatop.dto.RegisterRequest;
+import com.openclassrooms.chatop.dto.UserResponse;
 import com.openclassrooms.chatop.model.DBUser;
 import com.openclassrooms.chatop.repository.DBUserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -29,8 +30,9 @@ public class DBUserService {
         return dbUserRepository.save(dbUser);
     }
 
-    public DBUser getUser(Integer userId) throws IllegalStateException {
+    public UserResponse getUser(Integer userId) throws IllegalStateException {
         return dbUserRepository.findById(userId)
+                .map(UserResponse::from)
                 .orElseThrow(() -> new IllegalStateException("User with id " + userId + " not found in database"));
     }
 }
