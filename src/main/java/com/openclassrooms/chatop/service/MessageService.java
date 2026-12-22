@@ -13,7 +13,7 @@ public class MessageService {
         this.messageRepository = messageRepository;
     }
 
-    public void create(MessageRequest messageRequest) throws IllegalStateException {
+    public void create(MessageRequest messageRequest) {
         Message message = new Message(messageRequest.rentalId(), messageRequest.userId(), messageRequest.message());
         messageRepository.save(message);
     }

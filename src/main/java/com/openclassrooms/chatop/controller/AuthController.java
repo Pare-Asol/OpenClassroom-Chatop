@@ -8,6 +8,11 @@ import com.openclassrooms.chatop.model.DBUser;
 import com.openclassrooms.chatop.security.JwtUserIdExtractor;
 import com.openclassrooms.chatop.service.DBUserService;
 import com.openclassrooms.chatop.service.JwtService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
@@ -35,13 +40,41 @@ public class AuthController {
         this.jwtUserIdExtractor = jwtUserIdExtractor;
     }
 
+
+    @Operation(
+            summary = "Profil utilisateur courant",
+            description = "Retourne les informations du compte correspondant au sujet (sub) du JWT."
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Utilisateur trouvé",
+            content = @Content(
+                    mediaType = "application/json",
+                    schema = @Schema(implementation = UserResponse.class)
+            )
+    )
+    @ApiResponse(responseCode = "401", description = "JWT absent ou invalide", content = @Content)
     @GetMapping("/me")
-    public ResponseEntity<UserResponse> getUserInfo(@AuthenticationPrincipal Jwt jwt) {
+    public ResponseEntity<UserResponse> getUserInfo(@Parameter(hidden = true) @AuthenticationPrincipal Jwt jwt) {
         DBUser user = dbUserService.getUser(jwtUserIdExtractor.extractUserId(jwt));
         return ResponseEntity.ok(UserResponse.from(user));
     }
 
-    @PostMapping("/login") @SecurityRequirements
+    @Operation(
+            summary = "Connexion à un compte utilisateur",
+            description = "Retourne un token JWT pour l'authentification à l'application"
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Utilisateur connecté",
+            content = @Content(
+                    mediaType = "application/json",
+                    schema = @Schema(implementation = AuthResponse.class)
+            )
+    )
+    @ApiResponse(responseCode = "401", description = "Email et/ou mot de passe incorrecte", content = @Content)
+    @PostMapping("/login")
+    @SecurityRequirements
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest loginRequest) {
         Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(loginRequest.email(), loginRequest.password())
@@ -51,7 +84,21 @@ public class AuthController {
         return ResponseEntity.ok(new AuthResponse(token));
     }
 
-    @PostMapping("/register") @SecurityRequirements
+    @Operation(
+            summary = "Inscription d'un compte utilisateur",
+            description = "Crée un nouveau compte utilisateur et retourne un token JWT pour l'authentification à l'application"
+    )
+    @ApiResponse(
+            responseCode = "201",
+            description = "Utilisateur créé et connecté",
+            content = @Content(
+                    mediaType = "application/json",
+                    schema = @Schema(implementation = AuthResponse.class)
+            )
+    )
+    @ApiResponse(responseCode = "400", description = "Données d'inscription invalides", content = @Content)
+    @PostMapping("/register")
+    @SecurityRequirements
     public ResponseEntity<AuthResponse> register(@Valid @RequestBody RegisterRequest registerRequest) {
         DBUser dbUser = dbUserService.create(registerRequest);
 

@@ -18,7 +18,7 @@ public class JwtService {
         this.jwtEncoder = jwtEncoder;
     }
 
-    public String generateToken(Authentication authentication) { // for login
+    public String generateToken(Authentication authentication) throws IllegalStateException { // for login
         if (!(authentication.getPrincipal() instanceof AuthUserPrincipal authUserPrincipal)) {
             throw new IllegalStateException("Unexpected principal type: " + authentication.getPrincipal());
         }
