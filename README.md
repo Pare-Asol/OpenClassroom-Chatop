@@ -66,11 +66,22 @@ spring.datasource.username=openclassroom
 spring.datasource.password=${DB_PASSWORD}
 
 cloudinary.url=${CLOUDINARY_URL:}
+
+app.jwt.private-key=classpath:certs/test_key.pem
+app.jwt.public-key=classpath:certs/test_key.pem.pub
 ```
 
-Variables attendues au démarrage :
+#### Variables attendues au démarrage :
 - `DB_PASSWORD` : mot de passe de l'utilisateur MySQL
 - `CLOUDINARY_URL` : URL de connexion Cloudinary (`cloudinary://<api_key>:<api_secret>@<cloud_name>`)
+
+#### Clés JWT (RS256)
+- Placer les fichiers dans `src/main/resources/certs/` (`test_key.pem` et `test_key.pem.pub`).
+- Génération rapide en local :
+```
+openssl genrsa -out test_key.pem 2048
+openssl rsa -in src/main/resources/certs/test_key.pem -outform PEM -pubout -out src/main/resources/certs/test_key.pem.pub
+```
 
 ### Lancement en développement
 
